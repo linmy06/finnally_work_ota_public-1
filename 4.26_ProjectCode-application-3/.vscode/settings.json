@@ -1,0 +1,5 @@
+{
+    "git.ignoreLimitWarning": true,
+    "C_Cpp.autocomplete.addMissingIncludes": false,
+    "clangd.arguments": ["--header-insertion=never"],
+}
