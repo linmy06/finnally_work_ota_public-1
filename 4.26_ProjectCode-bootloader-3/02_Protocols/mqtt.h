@@ -38,6 +38,9 @@ void generate_crc32_table(void);
 
 // 计算CRC32的值  —— 获取 crc32的数值
 unsigned int get_crc32(const unsigned char *data, unsigned int length);
+
+//CRC32 检查一定长度的bin数据包
+unsigned int calc_crc32(unsigned int addr, unsigned int length);
 /**************************************************/
 
 //“解析” 下载的 OTA升级数据 (bin/二进制文件)

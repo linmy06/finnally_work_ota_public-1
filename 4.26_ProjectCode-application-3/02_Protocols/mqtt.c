@@ -12,6 +12,7 @@
 #include "drv_net.h"   //4G模块
 #include "drv_vm501.h"   //振弦采集仪
 //5、BSP
+#include "bsp_flash.h"
 #include "bsp_adc.h"  //adc测量电源电压
 //C
 #include <stdio.h>
@@ -83,8 +84,8 @@ void publish_connect_action(const char* action)
 // "username": “xxxxx”,
 //  "channles":16,
 //  "workmode":{
-//  "mode": "TimerReport",
-//  "period":300
+//  "mode": "TimerReport",  //TimerReport 这个是设置的模式(通过FLASH的标志位判断)
+//  "period":300             //动态：
 //  },
 //  "debug": "off",
 //  "version": "1.0.0"
@@ -122,12 +123,13 @@ void publish_workstatus(void)
         return;
     }
 
+    /*************通过Flash中的工作模式相关work结构体成员赋值(工作模式，周期)*****************/
     WorkMode_t work = drv_read_workmode(); //获取工作模式信息
     //插入 “mode”
     cJSON_AddStringToObject(workmode,"mode", (work.mode == 0)?"TimerReport":"SleepReport");
     //插入 “period”
     cJSON_AddNumberToObject(workmode,"period",work.period);
-
+    /*************************************************************/
     //将 “workmode”对象 添加到 root对象
     cJSON_AddItemToObject(root,"workmode", workmode);
     unsigned int isdebug = drv_read_debug();
@@ -165,7 +167,7 @@ void publish_workstatus(void)
 // "power": 12010,
 // "signal":-33,
 // "data”:[
-// {"channel":1, "type":2, "value":1024},
+// {"channel":1, "type":2, "value":1024}, //根据开启的通道数
 // ……
 // ]
 // }
@@ -180,7 +182,7 @@ void publish_data(void)
     if(root == NULL)  return;
 
     //1、获取时间戳
-    unsigned int timestamp = get_timestamp(); //获取时间戳
+    unsigned int timestamp = get_timestamp(); //获取时间戳(外部RTC的寄存器)
     //添加时间戳
     cJSON_AddNumberToObject(root,"timestamp",timestamp);
     //2、获取设备的信息
@@ -234,7 +236,7 @@ void publish_data(void)
             return;
         }
 
-        //插入channnel 通道高数
+        //插入channnel 通道数
         cJSON_AddNumberToObject(channel,"channel",i+1);
         //插入 type 通道的类型
         cJSON_AddNumberToObject(channel,"type", types[i]);
@@ -326,24 +328,24 @@ static void publish_param_response(char * set_ack)
 // }
 
 /**
- * @brief  // 解析上位机发来的参数配置报文   —— 解析 JSON的报文信息 //主题：/sys/param/update   
+ * @brief  // 解析"上位机"发来的参数配置报文   —— 解析 JSON的报文信息 //主题：/sys/param/update   
  //  //系统的解析“配置的报文” —— MQTT服务器系统
  * 
- * @param payload  传入的配置报文JSON字符串 (JSON字符串)
+ * @param payload  传入的配置报文JSON字符串 (JSON字符串) - 设备订阅话题接收的JOSN报文
  */
 void parse_param_update(const char* payload)
 {
     LogRecord(LOG_DATA, payload); //保存日志信息到 SD卡/文件操作系统
 
     //1、解析 JSON字符串 -》 JSON对象
-    cJSON *root = cJSON_Parse(payload);  //解析数据
+    cJSON *root = cJSON_Parse(payload);  //解析数据(JSON字符串转 —— 数据)
     if(root == NULL)    return;
 
     /********************2、获取JSON的字段*****************************/
     cJSON *device = cJSON_GetObjectItem(root,"device");  //"device"字段
     //cJSON *username = cJSON_GetObjectItem(root,"username"); //"username"字段
 
-    cJSON *params = cJSON_GetObjectItem(root,"params"); //"params"字段
+    cJSON *params = cJSON_GetObjectItem(root,"params"); //"params"字段(JOSN字符段)
     if(device == NULL || params == NULL) //查找的字段为空
     {
         cJSON_Delete(root);  //释放掉 JSON对象的栈空间
@@ -351,7 +353,7 @@ void parse_param_update(const char* payload)
     }
     /******************************************************************/
     //获取MQTT参数
-    MQTTParm_t client = drv_read_mqtt();
+    MQTTParm_t client = drv_read_mqtt();  //获取MQTT的结构体参数
 
     //获取 “device”字段的 “字符串”值
     char *id = cJSON_GetStringValue(device); //JSON -》 JSON字符串
@@ -366,18 +368,18 @@ void parse_param_update(const char* payload)
 
     /*************params 数组的处理：************/
     //获取 parms 数组的 索引大小 //有多少个
-    int size = cJSON_GetArraySize(params);
+    int size = cJSON_GetArraySize(params); //有几个通道
 
     //获取前先 清除以前的通道配置 数组
     char types[MAX_CHANNEL_COUNT] = {0};  //通道类型的配置数组 - 清0
     //读取写入Flash中配置(最后一页)
-    drv_read_channel_type((char*)types);
+    drv_read_channel_type((char*)types); //获取已有的 通道数
 
     //改变某些通道的配置值
     for(int i=0;i<size;i++)
     {
         // 获取 数组索引为 i 的字符串
-        cJSON *data = cJSON_GetArrayItem(params,i);
+        cJSON *data = cJSON_GetArrayItem(params,i); //获取"params"的JOSN段
 
         //获取  JSON的字段“channel”和“type”  (获取数组中的  “目标字段”)
         cJSON *channel = cJSON_GetObjectItem(data,"channel");
@@ -399,15 +401,12 @@ void parse_param_update(const char* payload)
 
         types[ch - 1] = ty; //通道类型
     }
-
     drv_save_channel_type(types); //保存通道类型的设置
     //用完后释放栈空间
     cJSON_Delete(root);
 
     //最后发布cmd成功的信息
     publish_param_response("success");
-
-    
 }
 
 
@@ -470,14 +469,14 @@ static void publish_comand_response(char* rep)
  */
 void parse_command_payload(const char* payload)
 {
-    LogRecord(LOG_DATA, payload); //保存日志信息到 SD卡/文件操作系统
+    LogRecord(LOG_DATA, payload); //保存日志信息到 SD卡/文件操作系统(打印数据)
 
-    cJSON *root = cJSON_Parse(payload);  //解析数据
+    cJSON *root = cJSON_Parse(payload);  //解析JSON中的数据(解析JOSN的字符串)
     if(root == NULL)    return;
 
     //获取“device” “设备ID” 字段
     cJSON * device = cJSON_GetObjectItem(root,"device");
-    //获取“command” “指令”字段
+    //获取“command” “指令”字段 —— 这个字段要分类处理
     cJSON *command = cJSON_GetObjectItem(root,"command");
     if(device == NULL || command == NULL)
     {
@@ -533,9 +532,9 @@ void parse_command_payload(const char* payload)
     //3、查找 “OTA” —— OTA的远程升级
     else if(strcmp(cmd,"OTA") == 0)
     {
-        drv_save_update();  
+        drv_save_update();  //保存对OTA升级标志位的设置
         publish_comand_response("success");
-        software_reset();    //软件复位 -  跳转程序 先进入 bootloader
+        software_reset();    //软件复位 -  跳转程序 先进入 bootloader(引导程序)
     }
     //4、查找 “Debug” 
     else if(strcmp(cmd,"Debug") == 0)
@@ -549,11 +548,11 @@ void parse_command_payload(const char* payload)
             cJSON_Delete(root);
             return;
         }
-        //"enable"
+        //"enable"  —— 可以设置触发一次 RTC —— 唤醒低功耗
         if(strcmp(str,"enable") == 0)
         {
         }
-        //"disable"
+        //"disable"   —— 进入低功耗
         else if(strcmp(str,"disable") == 0)
         {
         }
@@ -602,16 +601,16 @@ void parse_command_payload(const char* payload)
         WorkMode_t workmode = drv_read_workmode();
         if(strcmp(mode_str,"TimerReport") == 0) //定时模式
         {
-            workmode.mode =  0; //模式的标志位 改为 —— 定时模式
+            workmode.mode =  0; //模式的标志位 改为 —— 定时模式(flash中的)
         }
         else if(strcmp(mode_str,"SleepReport")  == 0 )//睡眠模式
         {
-            workmode.mode = 1;  //标注位改为 睡眠模式
+            workmode.mode = 1;  //标注位改为 睡眠模式 (flash中的)
         }
         //设置 工作的周期
-        workmode.period = period_value;
+        workmode.period = period_value; //订阅JOSN报文中的 设置周期
         //保存设置
-        drv_save_workmode(workmode);   
+        drv_save_workmode(workmode);   //保存对定时模式的设置到 Flash中
         //直接软件复位 —— 到新的模式
         software_reset();  
         // //发布成功JSON消息
@@ -834,6 +833,43 @@ unsigned int get_crc32(const unsigned char *data, unsigned int length)
     }
     return crc ^ 0xFFFFFFFF;
 }
+
+
+/**
+ * @brief  crc32 校验 一定长度的bin数据
+ * 
+ * @param addr  检查的起始地址
+ * @param length  检查的数据长度
+ * @return unsigned int  
+ */
+unsigned int calc_crc32(unsigned int addr, unsigned int length)
+{
+    unsigned int crc = 0xFFFFFFFF;
+
+    unsigned char buffer[256];   // 分块读取（避免占用太大RAM）
+
+    while(length > 0)
+    {
+        unsigned int chunk = (length > sizeof(buffer)) ? sizeof(buffer) : length;
+
+        // 从 Flash 读取数据
+        bsp_flash_read(addr, buffer, chunk);     
+
+        // CRC 累加计算
+        for(unsigned int i = 0; i < chunk; i++)
+        {
+            crc = (crc >> 8) ^ crc32_table[(crc ^ buffer[i]) & 0xFF];
+        }
+
+        addr += chunk;
+        length -= chunk;
+    }
+
+    return crc ^ 0xFFFFFFFF;
+}
+
+
+
 /********************************************************************/
 
 

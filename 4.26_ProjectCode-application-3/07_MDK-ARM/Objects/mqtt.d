@@ -10,6 +10,7 @@
 .\objects\mqtt.o: ..\04_Modules\drv_rx8111ce.h
 .\objects\mqtt.o: ..\04_Modules\drv_net.h
 .\objects\mqtt.o: ..\04_Modules\drv_vm501.h
+.\objects\mqtt.o: ..\05_BSP\bsp_flash.h
 .\objects\mqtt.o: ..\05_BSP\bsp_adc.h
 .\objects\mqtt.o: D:\keil5 ARM\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\mqtt.o: D:\keil5 ARM\ARM\ARMCC\Bin\..\include\stdlib.h

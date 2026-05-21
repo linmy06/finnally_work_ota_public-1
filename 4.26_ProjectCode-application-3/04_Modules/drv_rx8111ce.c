@@ -341,7 +341,7 @@ RTCTime_t rx8111ce_get_time(void)
 
 
 /**
- * @brief 设置RTC的唤醒时间（唤醒触发的周期）
+ * @brief 设置RTC的唤醒时间（唤醒触发的周期） - 触发RTC的周期
  * 
  */
 void rx8111ce_set_wkup(unsigned int wkup_period)

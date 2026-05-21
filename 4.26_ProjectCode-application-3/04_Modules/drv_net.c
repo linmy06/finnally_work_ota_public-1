@@ -85,25 +85,26 @@ int drv_net_init()
     //软件复位net的引脚
     net_reset();    //   —— 引脚的硬件复位 
 
+    /****************AT指令设置的部分***********************/
     long long id = get_imei();   //获取 IMEI码：内部会调用退出“AT指令模式”：动态获取id
     char idstr[16] = {0};   //ID信息数组
-    sprintf(idstr,"%lld",id);
+    sprintf(idstr,"%lld",id);   //给数组赋值当前 获取的 动态MQTT的id号
 
-    while(enter_command_mode() != 0);  //进入“AT指令模式” —— 不成功一直尝试 
+    while(enter_command_mode() != 0);  //进入“AT指令模式” —— 不成功一直尝试   （进入“指令”模式）
     /******************AT指令模式设置****************************/
     //判断4G模块曾经是否被配置过，若配置过将不再初始化配置-直接读flash中的设备配置信息
     //没有被配置过的 4G模组的MQTT客户端ID”不等于“模块自身的 IMEI码 
     //判断当前的4G模块是否有被更改过(比如：换插的模块了，但是32Flash确实有配置信息)
     //1、32中的Flash无配置信息 或 4g模块不匹配(插拔替换了)  —— 执行初始化
-    if(drv_read_net_config() != 0x99 || get_mqtt_clientid() != id)
+    if(drv_read_net_config() != 0x99 || get_mqtt_clientid() != id)      //确保当前为“4G模式” 对应的MQTT的id号也正确(判断4G模块是否被更换过)
     {
         // set_reshow_enable("OFF");   //关闭消息回显
-        set_workmode("MQTT");       //MQTT工作模式
+        set_workmode("MQTT");       //MQTT工作模式(MQTT通信模式)
         set_uart_packet_len(4096);  //报文长度
         set_uart_packet_time(500);  //报文的间隔时间
-        set_heart_enable("OFF");   //关闭心跳包
+        set_heart_enable("OFF");   //关闭心跳包，心跳包 —— 定时发一个数据，证明mqtt还在通信
 
-        //设置"发布的主题"   —— “下位机”单片机 发布的 —— 只有下位机的 发布要输出 JSON字符串
+        /**设置"发布的主题"   —— “下位机”单片机 发布的 —— 只有下位机的 发布要输出 JSON字符串**/
         set_mqtt_publish_topic(1, 1, "/device/client_connect_action", 0, 0);  //上/下线
         set_mqtt_publish_topic(2, 1, "/device/workstatus/update", 0, 0);  //工作状态
         set_mqtt_publish_topic(3, 1, "/device/data/update", 0, 0);         //数据上报
@@ -112,39 +113,39 @@ int drv_net_init()
         set_mqtt_publish_topic(6, 1, "/device/ota/firmware/request", 0, 0);    //OTA升级请求
         set_mqtt_publish_topic(7, 1, "/device/ota/firmware/download/request", 0, 0); //OTA请求下载bin包   
         set_mqtt_publish_topic(8, 1, "/device/ota/progress", 0, 0);            //OTA的更新进度
-        //设置"订阅的主题"
+        /*****设置"订阅的主题"*******/
         set_mqtt_subscribe_topic(1, 1, "/device/param/update", 0);   //订阅上报的数据
         set_mqtt_subscribe_topic(2, 1, "/device/command/get", 0);//获取控制指令 //设备订阅的话题"/device/command/get" - 因此物联网平台发的控制指令都是2开头的(订阅号)
         set_mqtt_subscribe_topic(3, 1, "/device/ota/upgrade", 0);     //收OTA信息
         set_mqtt_subscribe_topic(4, 1, "/device/ota/firmware/get", 0);   //获取客户端发送的数据
 
+        /**设置MQTT的工作模式，MQTT的通信版本，MQTT服务器的地址和端口号****/ 
         set_mqtt_mode(1);   //设置为 MQTT的“分发模式”
         set_mqtt_version(3);  //设置MQTT的版本//3.1
         set_mqtt_server_ip("8.137.32.73",1883);  //(连接)公共的服务器 - 服务器改了！！！
         /***********设置MQTT客户端的信息***********/
-        set_mqtt_clientid(idstr);       //客户端的ID
+        set_mqtt_clientid(idstr);       //客户端的ID  —— mqtt服务器实时分配的
         set_mqtt_username(USERNAME);     //客户端的名称
         set_mqtt_password(PASSWORD);    //客户端的密码
         /*************************************/
-        //保存配置并重启
+        //保存配置并重启  —— 保存对4G模块的配置信息并重启
         save_config_and_reset();
         //将更改的信息写入Flash中(最后一页) —— 写入Flash
-        drv_save_net_config();   //初始化信息写入 Flas中
+        drv_save_net_config();   //初始化信息写入 Flas中，初始化4G模块后 - 将设备结构体的is_NetConfiged成员赋值为0x99
 
         //MQTT的服务器
         MQTTParm_t client;   //MQTT服务器
-        /******字符串复制 —— 设置成员的数值****/
+        /******字符串复制 —— 设置成员的数值(给结构体的成员赋值)****/
         strcpy(client.clientid,idstr);  //ID
         strcpy(client.username,USERNAME); //用户名
         strcpy(client.password,PASSWORD); //密码
         /*************************************/
-        drv_save_mqtt(client);   //保存设置的 MQTT信息
-
+        drv_save_mqtt(client);   //保存设置的 MQTT信息 ，将对MQTT的配置信息写入Flash中
     }
     //2、Flash中已有配置信息，4G模块ID匹配 —— 直接退出"AT指令模式"
-    else
+    else   
     {
-        while(exit_command_mode() != 0);
+        while(exit_command_mode() != 0);  //网络透传模式
     }
     return 0;
 }
@@ -604,6 +605,8 @@ static int set_mqt_heart(unsigned short keepalive,unsigned char cleansession)
  * @param retained   重连是否接收新数据  0：不接收新数据 ， 1：接收新数据 // 一般是 0
  * @return int    返回：是否成功
  */
+ //1. 发送：AT+MQTTPUBTP=pubnum,puben,topic,qos,retained\r\n
+ //2. 接收到“\r\nOK\r\n”
 
 static int set_mqtt_publish_topic(unsigned char pubnum,unsigned char puben,const char* topic,
                                   unsigned char qos,unsigned char retained)
@@ -978,7 +981,7 @@ int get_mqtt_state(void)
 
 
 /**
- * @brief  MQTT发布的“消息”  :格式 ：消息序号，消息
+ * @brief  MQTT发布的“消息”  : “格式 ：消息序号，消息”
  * 
  * @param pubnum  消息"序号" 1~10
  * @param payload  "发布的消息"数组 —— 发布的信息

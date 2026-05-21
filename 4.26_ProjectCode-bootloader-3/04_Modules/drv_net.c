@@ -25,6 +25,7 @@
 #endif //  USE_NET_LOG
 
 
+
 /************MQTT的名字和密码*******************/
 #define USERNAME        "collector-board"
 #define PASSWORD        "123456789"

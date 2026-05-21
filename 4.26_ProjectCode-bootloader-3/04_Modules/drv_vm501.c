@@ -14,6 +14,7 @@
 #include <stdio.h>    //C语言：printf的头文件
 
 
+
 /************根据VM501的协议写的I2C通信函数声明***************/
 //单字节写
 static void write_byte(const unsigned char reg,const unsigned char data);
@@ -102,6 +103,7 @@ unsigned short vm501_read_res(const unsigned char channel)
 
     return data;
 }
+
 
 unsigned short vm501_read_temp(const unsigned char channel)
 {

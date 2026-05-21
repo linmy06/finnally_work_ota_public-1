@@ -35,21 +35,21 @@ void work_task(void *arg)
 {
     // 获取任务1的句柄
     TaskHandle_t report_handle = xTaskGetHandle("Report Task");  //获取 "任务1"的句柄
-    is_rtc_wkup();  //判断是否要RTC唤醒， 触发后将标志位重置
-    //分模式设置 ” 睡眠模式 /  定时模式    
+    is_rtc_wkup();  //判断是否要RTC唤醒， 触发后将标志位重置 （是否触发"外部看门狗"）
+    //分模式设置  “睡眠”模式 /  “定时”模式    
     while(1)
     {   
-        //读取当前设置的工作模式
-        WorkMode_t workmode = drv_read_workmode();  //读取 “当前的工作模式”
+        //读取当前设置的工作模式 ：读取在Flash中的标志位(application的main.c中有设置flash) 
+        WorkMode_t workmode = drv_read_workmode();  //读取 “当前的工作模式” —— 配置信息在 Flash中
         
-        //1、“睡眠” 模式
-        if(workmode.mode == SleepReport)
+        //1、“睡眠” 模式 —— 要有设置工作模式的JSON报文 才会触发
+        if(workmode.mode == SleepReport)  //1：枚举值
         {
             //任务1的句柄不为空  —— 任务1存在 
             if(report_handle != NULL)  //任务1的句柄 "不存在"
             {
                 //发送 “任务通知数据” —— 给任务1  // 数据 和 工作状态  
-                //参数： 发送给的任务句柄，发生的任务通知值 ，通知方式“按位或”     
+                //参数： 发送给的任务句柄，发送的"任务通知值" ，通知方式“按位或” (枚举是按位的数值)        
                 BaseType_t ret = xTaskNotify(report_handle,ReportWorkStatus | ReportData,eSetBits);
                 if(ret != pdPASS) //若“任务通知发送  "不成功"
                 {
@@ -59,7 +59,7 @@ void work_task(void *arg)
 
                 //等待任务1的发布完成的 任务通知  —— 接收任务1的 任务通知
                 //阻塞 等待 “任务通知值”  //参数： 收到数据后清零，阻塞等待时间
-                unsigned int notify = ulTaskNotifyTake(pdTRUE,portMAX_DELAY);
+                unsigned int notify = ulTaskNotifyTake(pdTRUE,portMAX_DELAY); //阻塞等待“任务通知值”
                 if(notify == ReportFinished)  //收到“数据发布完成”的通知 —— 任务1给的
                 {
                     //等待30s后 进入睡眠模式
@@ -75,10 +75,10 @@ void work_task(void *arg)
                 }
             }
         }
-        //2、“定时”模式 
-        else if(workmode.mode == TimerReport)
+        //2、“定时”模式 —— 触发RTC时：上报一次"通道侧脸数据"和"工作的状态"
+        else if(workmode.mode == TimerReport)  //0：枚举值
         {
-            //等待 RTC的自动触发唤醒 - 2h触发一次
+            //等待 RTC的自动触发唤醒 
             if(is_rtc_wkup() == need_feed_dog)  //需要喂狗(RTC触发唤醒 —— 2h触发一次)
             {
                 /****************“喂狗前”继续 发送 “测量数据” 和 “工作状态”***********************/

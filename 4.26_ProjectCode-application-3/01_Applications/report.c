@@ -30,16 +30,16 @@ void report_task(void *param)
         //返回值： 等到了：> 0 数值为通知的次数   , =0 未接收到  
         unsigned int command = ulTaskNotifyTake(pdTRUE,portMAX_DELAY);  //接收任务2 发送过来的 “任务通知数值”
         
-        //1、上报“工作状态”   
+        //1、上报设置的“工作状态”   
         if(command & ReportWorkStatus)  //不为1
         {
-            //“设备”发送工作状态
+            //“设备”发送设置的工作状态
             publish_workstatus();   //JSON字符串
         }
         //2、上报“测量的数据”
         if(command & ReportData)
         {
-            //“设备”发送数据
+            //“设备”上报测量的数据
             publish_data();   //JSON字符串
             /*************发送数据完成后给任务2发送发送完成的任务通知*********/
             TaskHandle_t work_handle = xTaskGetHandle("Work Task");  //获取 任务2的句柄 —— 任务2的句柄
@@ -54,22 +54,23 @@ void report_task(void *param)
                 }
             }
         }
-        //3、进入睡眠模式
+        //3、进入睡眠模式：停止2H的数据测量上报等
         else if(command & EnterSleep)
         {
-            //发布 设备的下线信息
+            //发布 设备的下线信息  —— 下线的JSON报文
             publish_connect_action("offline");  //下线 JSON报文信息
             //删除 listen任务 (任务3)
             TaskHandle_t listen = xTaskGetHandle("Listen Task");
-            vTaskDelete(listen);   //删除任务3      
-
+            vTaskDelete(listen);   //删除任务3 ：数据的监听，接收订阅话题1，2的报文并解析执行     
 
             /*******进入低功耗********/
             //关闭电源
             power_3V3_disable(); 
             power_12V_disable(); 
+
             //进入“停止”模式  —— "低功耗" 最常用
-            enter_stop_mode();   
+             //只有外部的RTC —— 触发RTC唤醒才会执行下面的代码
+            enter_stop_mode();    //rx8111ce_set_wkup 函数动态设置RTC的“触发周期”
 
             /*******唤醒****/
             power_3V3_enable();
@@ -77,7 +78,6 @@ void report_task(void *param)
             //重新创建任务3   
             create_listen_task();  //创建后跳转到任务3   
         }
-        
     }
 }
 

@@ -12,6 +12,7 @@
 #include "drv_net.h"   //4G模块
 #include "drv_vm501.h"   //振弦采集仪
 //5、BSP
+#include "bsp_flash.h"   
 #include "bsp_adc.h"  //adc测量电源电压
 //C
 #include <stdio.h>
@@ -238,11 +239,9 @@ void publish_ota_download_request(const char* filename,unsigned int size,unsigne
 
 
 /**********************固化数据的处理**************************/
-//crc32 —— 数据校验算法，用于检测 数据在传输中是否 发生错误
-
+//crc32 —— 数据校验算法，用于检测 数据在传输中是否 发生错误(CRC32的速查表-只用开始时调用一次)
 
 #define CRC32_POLYNOMIAL 0xEDB88320         // 标准 CRC32 反转多项式（IEEE）  
-
 
 static unsigned int crc32_table[256];    //
 // 生成CRC32查找表  —— 软件生成
@@ -267,7 +266,7 @@ void generate_crc32_table(void)
     }
 }
 
-// 计算CRC32的值  —— 获取 crc32的数值
+// 计算CRC32的值  —— 获取 crc32的数值(直接计算 内存中的数据)
 unsigned int get_crc32(const unsigned char *data, unsigned int length)
 {
     unsigned int crc = 0xFFFFFFFF;    
@@ -277,6 +276,43 @@ unsigned int get_crc32(const unsigned char *data, unsigned int length)
     }
     return crc ^ 0xFFFFFFFF;
 }
+
+
+/**
+ * @brief  crc32 校验 一定长度的bin数据(先从Flash中读取数据，再计算CRC32)
+ * 
+ * @param addr  检查的起始地址
+ * @param length  检查的数据长度
+ * @return unsigned int  
+ */
+unsigned int calc_crc32(unsigned int addr, unsigned int length)
+{
+    unsigned int crc = 0xFFFFFFFF;
+
+    unsigned char buffer[256];   // 分块读取（避免占用太大RAM）
+
+    while(length > 0)
+    {
+        unsigned int chunk = (length > sizeof(buffer)) ? sizeof(buffer) : length;
+
+        // 从 Flash 读取数据
+        bsp_flash_read(addr, buffer, chunk);     
+
+        // CRC 累加计算
+        for(unsigned int i = 0; i < chunk; i++)
+        {
+            crc = (crc >> 8) ^ crc32_table[(crc ^ buffer[i]) & 0xFF];
+        }
+
+        addr += chunk;
+        length -= chunk;
+    }
+
+    return crc ^ 0xFFFFFFFF;
+}
+
+
+
 /********************************************************************/
 
 
@@ -288,7 +324,6 @@ unsigned int get_crc32(const unsigned char *data, unsigned int length)
 // "bOffset": 2,
 // "crc32": 4566
 // }${raw data}
-
 
 /**
  * @brief  // 解析上位机下发的bin文件二进制数据  —— 解析升级的 bin文件 /sys/ota/firmware/download —— 系统的
@@ -357,11 +392,12 @@ int parse_ota_download(const char* payload,const char* fn,int fl,
         cJSON_Delete(root);
         return 1;
     }
-    p++;      //地址偏移一位，在"}"后面的是二进制的升级包数据
+    p++;      //地址偏移一位，在"}"后面的是二进制的升级包数据(bin升级包)
 
-    /**************CR32校验**********************/
+    /**************CR32校验(校验bin文件)**********************/
     //CRC32 检验 二进制的固件升级信息
     unsigned int crc = get_crc32((unsigned char*)p,bsize);
+    // unsigned int crc = calc_crc32((uintptr_t)p,bsize);
     if(crc != crc32 )   //若  和 读取到的 CRC32的JSON数据不同
     {
         cJSON_Delete(root);

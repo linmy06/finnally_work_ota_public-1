@@ -10,10 +10,13 @@
 //设置的时间成员都是8位的 
 //对应的时间寄存器： 0x10~0x16： 对应的时间寄存器成员
 
+
+
+
 typedef struct {
     unsigned char sec;  //秒： 0x10
     unsigned char min;
-    unsigned char hour;
+    unsigned char hour;  /**<*/
     unsigned char week; //星期： 0x13
     unsigned char day;
     unsigned char month;

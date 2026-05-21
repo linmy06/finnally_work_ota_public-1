@@ -107,7 +107,7 @@ to exclude the API function. */
 #define INCLUDE_xTaskGetHandle              1         //获取任务句柄
 
 
-#define USE_FreeRTOS_HEAP_4    //内存管理方式为   ———— 内存管理方式4 (最常用)
+#define USE_FreeRTOS_HEAP_4    //内存管理方式为   ———— 内存管理方式4 (最常用)  //内存管理方式4
 
 
 #ifdef __NVIC_PRIO_BITS

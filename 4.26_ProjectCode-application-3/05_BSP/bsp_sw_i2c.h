@@ -1,7 +1,7 @@
 #ifndef BSP_SW_I2C_H
 #define BSP_SW_I2C_H
 
-//软件I2C2： 用GPIO的电平变化模拟I2C的电平变化
+//“软件I2C”： 用GPIO的电平变化模拟I2C的电平变化  —— I2C2 
 //VM501 的I2C协议和 AT24C02 的协议相同(软件I2C) —— 用的时I2C2 配置PB10，PB11的SCL，SDA引脚
 
 //I2C的核心特点：“数据变化时”  SDA 只能在 SCL为低电平的时候 改变

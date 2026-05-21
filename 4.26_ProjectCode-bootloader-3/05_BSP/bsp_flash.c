@@ -16,7 +16,8 @@ static FLASH_EraseInitTypeDef EraseInitStruct;  //Flash 配置结构体对象
   * @param nbpage       擦除的页“数量”
   * @return int 
   */
-int bsp_flash_erase(unsigned int pageAddress,unsigned short nbpage)
+
+  int bsp_flash_erase(unsigned int pageAddress,unsigned short nbpage)
 {
     unsigned int PAGE_Error = 0;  // 获取擦除flash的错误值
     //1、解锁

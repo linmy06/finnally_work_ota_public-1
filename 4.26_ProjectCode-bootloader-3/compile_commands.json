@@ -21,7 +21,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../01_Applications/main.c"
     },
     {
@@ -46,7 +46,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../01_Applications/boot.c"
     },
     {
@@ -71,7 +71,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../02_Protocols/log.c"
     },
     {
@@ -96,7 +96,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../02_Protocols/mqtt.c"
     },
     {
@@ -121,7 +121,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../03_Middlewares/RingBuffer/RingBuffer.c"
     },
     {
@@ -146,7 +146,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../03_Middlewares/FatFs/diskio.c"
     },
     {
@@ -171,7 +171,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../03_Middlewares/FatFs/ff.c"
     },
     {
@@ -196,7 +196,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../03_Middlewares/FatFs/ffsystem.c"
     },
     {
@@ -221,7 +221,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../03_Middlewares/FatFs/ffunicode.c"
     },
     {
@@ -246,7 +246,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../03_Middlewares/cJSON/cJSON.c"
     },
     {
@@ -271,7 +271,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../04_Modules/drv_rs485.c"
     },
     {
@@ -296,7 +296,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../04_Modules/drv_net.c"
     },
     {
@@ -321,7 +321,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../04_Modules/drv_config.c"
     },
     {
@@ -346,7 +346,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../04_Modules/drv_rx8111ce.c"
     },
     {
@@ -371,7 +371,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../05_BSP/stm32f1xx_it.c"
     },
     {
@@ -396,7 +396,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../05_BSP/stm32f1xx_hal_timebase_tim.c"
     },
     {
@@ -421,7 +421,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../05_BSP/bsp_gpio.c"
     },
     {
@@ -446,7 +446,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../05_BSP/bsp_uart.c"
     },
     {
@@ -471,7 +471,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../05_BSP/bsp_flash.c"
     },
     {
@@ -496,7 +496,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../05_BSP/bsp_system.c"
     },
     {
@@ -521,7 +521,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../05_BSP/bsp_sd.c"
     },
     {
@@ -546,7 +546,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../05_BSP/bsp_i2c.c"
     },
     {
@@ -571,7 +571,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/CMSIS/system_stm32f1xx.c"
     },
     {
@@ -596,7 +596,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c"
     },
     {
@@ -621,7 +621,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c"
     },
     {
@@ -646,7 +646,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c"
     },
     {
@@ -671,7 +671,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_crc.c"
     },
     {
@@ -696,7 +696,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c"
     },
     {
@@ -721,7 +721,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c"
     },
     {
@@ -746,7 +746,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c"
     },
     {
@@ -771,7 +771,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c"
     },
     {
@@ -796,7 +796,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c"
     },
     {
@@ -821,7 +821,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_i2c.c"
     },
     {
@@ -846,7 +846,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_msp_template.c"
     },
     {
@@ -871,7 +871,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c"
     },
     {
@@ -896,7 +896,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c"
     },
     {
@@ -921,7 +921,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c"
     },
     {
@@ -946,7 +946,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_sd.c"
     },
     {
@@ -971,7 +971,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c"
     },
     {
@@ -996,7 +996,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c"
     },
     {
@@ -1021,7 +1021,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c"
     },
     {
@@ -1046,7 +1046,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_usart.c"
     },
     {
@@ -1071,7 +1071,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_ll_sdmmc.c"
     },
     {
@@ -1096,7 +1096,7 @@
             "-DUSE_HAL_DRIVER",
             "-DUSER_VECT_TAB_ADDRESS"
         ],
-        "directory": "D:/75daystudy_workplace/75day_study/finally work_workplace/4.25_ProjectCode-bootloader-2/4.25_ProjectCode-bootloader-2/07_MDK-ARM",
+        "directory": "D:/75daystudy_workplace/75day_study/finnally_work_ota_public/4.26_ProjectCode-bootloader-3/07_MDK-ARM",
         "file": "../06_HAL-Driver/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c"
     }
 ]

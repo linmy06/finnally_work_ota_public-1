@@ -89,7 +89,7 @@ int main(void)
     drv_save_first_run();    //保存初始化完成标志    
 }
 
-  //1、MQTT通信的工作模式
+  //1、MQTT通信的工作模式  —— 初始时设置为“定时上报”模式
   WorkMode_t work = drv_read_workmode();  //读取工作模式
   if(work.mode != 0 && work.mode != 1 ) //模式的标志位不对 - 没有设置过
   {
@@ -98,21 +98,22 @@ int main(void)
 
     drv_save_workmode(work);  //保存模式的设置
   }
-  rx8111ce_set_wkup(work.period);  //RTC的定时时间 —— 保存设置
+  rx8111ce_set_wkup(work.period);  //RTC的定时时间 —— 保存设置（RTC的触发周期）
 
-  //是否 调试信息上传
+  //是否 调试信息上传  “关闭调试”
   unsigned int debug_flag = drv_read_debug();  //读取当前的调试标志位
   if(debug_flag != 0 && debug_flag != 1) //未初始化过
   {
     drv_save_debug(0);  // ‘关闭’ 调试上传
   }
 
-  //固件的版本信息
+  //固件的版本信息  —— 当前的applicatin的固件bin版本信息
   char version[64]  = {0};     
   drv_read_version(version);  // 版本号的格式：项目名+v+b版本序号，振弦：vibration-collector-v_1_θ（1.0版本)
   //查找 字符串 “vibration-collector-v”
-  if(strstr(version,"vibration-collector-v") == 0) //没有查找到
+  if(strstr(version,"vibration-collector-v") == 0) //没有查找到  —— “版本信息的名称” 字符串
   {
+    //将查找到的版本信息 —— 写入最后一个扇区的Flash中
     drv_save_version(VERSION);  //保存初始的版本：打印当前的"固件版本"
   }
 
@@ -134,19 +135,19 @@ int main(void)
   
   //初始化 串口之后才能打印信息
   printf("Application Startup!!\r\n");   //应用程序正在运行 
-  printf("version:%s\r\n", VERSION);     //打印版本号 //
+  printf("version:%s\r\n", VERSION);     //打印版本号 ———— 打印当前的版本号
 
 
   // 4G/RS485 切换引脚
-  communication_setmode_gpio_init();   
+  communication_setmode_gpio_init();         
   //rx8111ce 外部看门狗的初始化
   rx8111ce_init();
 
 
 
   
-  /***************4G模块的AT指令设置***************/
-   unsigned char communicate_mode = communication_mode_get();
+  /***************通信模式的设置设置***************/
+   unsigned char communicate_mode = communication_mode_get();    //获取当前的通信方式
    if(communicate_mode == NET_model) //4G网络模式
    {
     drv_net_init();
@@ -167,28 +168,22 @@ int main(void)
 
   /**************Fatfs和log的测试************************/
   /************1、先挂载文件系统**************/
-  // //1、挂载“文件系统”
-  // FRESULT fr = f_mount(&fs,"0:/",0);  //参数：文件系统，路径，挂载方式
-  // if(fr != FR_OK) 
-  // {
-  //   printf("Error. Failed to mont FATFS.\r\n");   
-  //   while (1);  //卡死程序 。。
-  // }
+   //1、挂载“文件系统”
+   FRESULT fr = f_mount(&fs,"0:/",0);  //参数：文件系统，路径，挂载方式
+   if(fr != FR_OK) 
+   {
+     printf("Error. Failed to mont FATFS.\r\n");   
+     while (1);  //卡死程序 。。
+   }
   /*****************转文件系统的操作(创建Fatfs的盘)*****************/
-  // DWORD clsts = 0;    //文件的数量
-  // FATFS *pfs = NULL;   //文件的指针地址  //“双重指针”
-  //   // 在调试定位到f_open打开文件的时候会卡住，老师怀疑文件系统操作SD卡的时候
-  //   // 该SD卡并不是一个完全兼容“FAT系统”的文件系统，所以使用“f_getfree”查看是否是一个标准的FAT支持的文件系统
-  //   // 如果不是的话就使用“f_mkfs”API函数 创建一个 “FAT文件系统”
-  //   // 后经过验证确实是这个问题导致的。 - 文件系统不兼容 
-  //   // 这个问题的定位，是老师的经验直觉察觉，大家初学的时候不能一下子定位到是很正常的，因为你们对FATFS并不熟悉
-  //   // 熟悉了FATFS之后，了解它众多的可能的问题之后，踩坑多了之后自然就会有这样的直觉。
-  // fr = f_getfree("0:/",&clsts,&pfs);   //得到磁盘的扇区 —— 磁盘 (剩余的磁盘大小)
-  // if(fr == FR_NO_FILESYSTEM)  //返回值为 —— “无文件系统”
-  // {
-  //   //创建 兼容的文件系统 //参数：路径"0:/"" - SD卡， ， 大小
-  //   f_mkfs("0:/",NULL,NULL,1024);
-  // }
+   DWORD clsts = 0;    //文件的数量
+   FATFS *pfs = NULL;   //文件的指针地址  //“双重指针”    
+   fr = f_getfree("0:/",&clsts,&pfs);   //得到磁盘的扇区 —— 磁盘 (剩余的磁盘大小)
+   if(fr == FR_NO_FILESYSTEM)  //返回值为 —— “无文件系统”
+   {
+     //创建 兼容的文件系统 //参数：路径"0:/"" - SD卡， ， 大小
+     f_mkfs("0:/",NULL,NULL,1024);
+   }
   /****************************************************************/
 
   //把 JSON的内存管理 替换成 Freertos的内存管理

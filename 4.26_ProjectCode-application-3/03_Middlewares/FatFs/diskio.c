@@ -8,14 +8,14 @@
 /*-----------------------------------------------------------------------*/
 //改这个文件
 
-#include "bsp_sd.h"
+#include "bsp_sd.h"  //HAL库的SD卡
 
 #include "ff.h"			/* Obtains integer types */
-#include "diskio.h"		/* Declarations of disk functions */
+#include "diskio.h"		/* Declarations of disk functions */ //这个是主要配置的SD关联IO底层
 
 /* Definitions of physical drive number for each drive */
 #define DEV_RAM		0	/* Example: Map Ramdisk to physical drive 0 */
-#define DEV_MMC		1	/* Example: Map MMC/SD card to physical drive 1 */
+#define DEV_MMC		1	/* Example: Map MMC/SD card to physical drive 1 */  //SD卡 = 驱动器1
 #define DEV_USB		2	/* Example: Map USB MSD to physical drive 2 */
 
 //FatFS的 "初始化"标志位
@@ -32,8 +32,8 @@ DSTATUS disk_status (
 )
 {
     //检测SD卡是否空闲
-	int result = bsp_sd_get_card_state();       
-    if(result == 0)
+	int result = bsp_sd_get_card_state();     //获取SD卡当前的状态 
+    if(result == 0) //0：SD卡空闲：HAL_SD_CARD_TRANSFER
     {
         return 0;
     }
@@ -51,7 +51,7 @@ DSTATUS disk_initialize (
 )
 {
     //初始化 通信的 SD卡
-	int result = bsp_sd_init();
+	int result = bsp_sd_init();  //初始化SD卡     
     if(result == 0)
     {
         isDiskNotInited = 0;  //初始化标志位 改为 0 —— 已初始化
@@ -76,12 +76,12 @@ DRESULT disk_read (
 {
     DRESULT res = RES_ERROR;
     uint32_t timeout = 100000;
-    //读取 SD卡的 块数据
-    if(bsp_sd_readblocks((uint32_t*)buff, 
+    //读取 SD卡的 块数据   //读取SD卡的数据
+    if(bsp_sd_readblocks((uint32_t*)buff,   
                        (uint32_t) (sector), 
                        count, 100000000) == 0)
     {
-        // SD卡是否空闲
+        // SD卡是否空闲  //获取SD卡的状态
         while(bsp_sd_get_card_state() != 0)
         {
             if (timeout-- == 0)
@@ -113,7 +113,7 @@ DRESULT disk_write (
 {
     DRESULT res = RES_ERROR;
     uint32_t timeout = 100000;
-    //SD 写数据
+    //SD 写数据  //SD卡写入数据
     if(bsp_sd_writeblocks((uint32_t*)buff, 
                         (uint32_t)(sector), 
                         count, 100000000) == 0)
@@ -147,9 +147,9 @@ DRESULT disk_ioctl (
 )
 {
     DRESULT res = RES_ERROR;
-    HAL_SD_CardInfoTypeDef CardInfo;
+    HAL_SD_CardInfoTypeDef CardInfo; //HAL库的SD卡信息结构体
 
-    if (isDiskNotInited & STA_NOINIT) return RES_NOTRDY;
+    if (isDiskNotInited) return RES_NOTRDY;
 
     //更具控制指令 分情况
     switch (cmd)
@@ -161,22 +161,22 @@ DRESULT disk_ioctl (
 
         /* Get number of sectors on the disk (DWORD) */
         case GET_SECTOR_COUNT :
-            bsp_sd_get_card_info(&CardInfo);
+            bsp_sd_get_card_info(&CardInfo);    //获取SD卡内的信息
             *(DWORD*)buff = CardInfo.LogBlockNbr;
             res = RES_OK;
             break;
 
         /* Get R/W sector size (WORD) */
         case GET_SECTOR_SIZE :
-            bsp_sd_get_card_info(&CardInfo);
-            *(WORD*)buff = CardInfo.LogBlockSize;
+            bsp_sd_get_card_info(&CardInfo);    //获取SD卡内的信息
+            *(WORD*)buff = CardInfo.LogBlockSize; 
             res = RES_OK;
             break;
 
         /* Get erase block size in unit of sector (DWORD) */
         case GET_BLOCK_SIZE :
-            bsp_sd_get_card_info(&CardInfo);
-            *(DWORD*)buff = CardInfo.LogBlockSize;
+            bsp_sd_get_card_info(&CardInfo);   //获取SD卡内的信息
+            *(DWORD*)buff = CardInfo.LogBlockSize/512;
             res = RES_OK;
             break;
 

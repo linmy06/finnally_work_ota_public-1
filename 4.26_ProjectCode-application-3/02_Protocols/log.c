@@ -20,8 +20,6 @@ const char LogTypeString[][16] = {"Debug","Error","Warning","Notice","Inof","Dat
 
 //格式：[日期][类型]:<函数名>[行号]\n
 //{内容}\n
-
-
 /**
  * @brief  log打印信息的函数
  * 
@@ -112,7 +110,6 @@ void log_record(logType_t log_type,const char* function,unsigned int line,const 
     // //打印信息
     // printf("%s",header);    //头部
     printf("%s\r\n",data);   //log的信息
-
 }
 
 

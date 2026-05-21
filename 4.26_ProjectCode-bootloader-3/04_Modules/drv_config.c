@@ -67,6 +67,7 @@ unsigned int drv_read_update()
 }
 
  //保存 OTA是否更新的标志位
+ //参数： 控制写入Flash的  是否需要OTA升级的标志位： 0：不需要 1：需要
 int drv_save_update(unsigned char isUpdate)
 {
     DeviceConfig_t config;

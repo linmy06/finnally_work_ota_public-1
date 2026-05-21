@@ -21,6 +21,8 @@ typedef struct
 typedef struct {
     char filename[256];   //升级的文件名 //xx.bin
     unsigned int filelength;  //升级包的大小
+    unsigned int crc32;     //crc32的校验
+    unsigned char valid_flag;   //版本的信息
     char version[64];  //固件的版本号
 }UpgradeInfo_t;
 

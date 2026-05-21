@@ -59,7 +59,7 @@ int bsp_sd_init(void)
     {
         return 1;
     }
-    //设置为 4字宽  —— 设置 SD的通信位宽4位
+    //设置为 4字宽  —— 设置 SD的通信位宽4位 （4位字宽）
     if (HAL_SD_ConfigWideBusOperation(&hsd, SDIO_BUS_WIDE_4B) != HAL_OK)
     {
         return 1;
@@ -133,7 +133,7 @@ unsigned char bsp_sd_erase(unsigned int StartAddr, unsigned int EndAddr)
   */
 unsigned char bsp_sd_get_card_state(void)
 {
-    //SD开是否 空闲
+    //SD开是否 空闲 ：通过三元运算符： 获取到SD卡的状态为“空闲” ——》返回0
   return ((HAL_SD_GetCardState(&hsd) == HAL_SD_CARD_TRANSFER ) ? 0 : 1);
 }
 

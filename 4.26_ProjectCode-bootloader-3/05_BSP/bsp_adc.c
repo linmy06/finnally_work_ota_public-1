@@ -21,6 +21,9 @@ static unsigned short power_input_sample(void);   //采集 电源的adc值
  * 
  * @return int 
  */
+
+
+
 int power_input_adc_init(void)
 {
 

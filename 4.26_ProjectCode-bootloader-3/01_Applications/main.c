@@ -60,6 +60,8 @@ int listen_OTA_task(const char* fn,
                 unsigned char* data);
 
 extern int BootJump(uint32_t* Address);   //外部声明 “程序跳转函数”
+
+extern unsigned char IsAppValid(void);   
 /**********************************************************/
 
 
@@ -73,11 +75,18 @@ int main(void)
   unsigned int isUpdate = drv_read_update(); //读取是否需要 OTA升级
   if(isUpdate != 0x99) //0x99:第一次运行（需要OTA升级） //0x99 是Flash未设置值是为0xFFFF
   {
-    //跳转“应用程序” —— 跳转到 应用程序
-    BootJump((uint32_t *)USER_APPLICATION_ADDRESS);  //跳转到 “应用程序”
-    //跳转“备份区” 
-    BootJump((uint32_t*)USER_BACKUP_ADDRESS);   //备份区
+    if(IsAppValid() == 0)
+    {
+      //跳转“应用程序” —— 跳转到 应用程序         
+      BootJump((uint32_t *)USER_APPLICATION_ADDRESS);  //跳转到 “应用程序”
+    }
+    else  //若 app不完整 —— 跳转到“备份区”
+    {
+      //跳转“备份区” 
+      BootJump((uint32_t*)USER_BACKUP_ADDRESS);   //备份区
+    }
   }
+
 
   generate_crc32_table();  //软件生成 -  CRC的校验表         
 
@@ -160,7 +169,7 @@ int main(void)
     /*****************擦除Application的信息后 —— 将新的升级信息写入Application*************************/
     // 1、擦除应用程序所在的128kb的内部flash  //参数：擦除的起始地址 ，擦除的扇区个数  
     // count = 0x20000/0x800 = 64 (要擦除的扇区个数)         //擦除 “应用程序”的 内部Flash数据
-    bsp_flash_erase(USER_APPLICATION_ADDRESS,(USER_BACKUP_ADDRESS - USER_APPLICATION_ADDRESS)/FLASH_PAGE_SIZE);
+    // bsp_flash_erase(USER_APPLICATION_ADDRESS,(USER_BACKUP_ADDRESS - USER_APPLICATION_ADDRESS)/FLASH_PAGE_SIZE);
 
 
     //step执行的步骤 ：
@@ -172,6 +181,12 @@ int main(void)
     unsigned int offset = 0;    // 每次请求下载的固件包的  “偏移量”    
 
     unsigned char data[2048] = {0};     //收到的固件升级信息
+
+    /*************************************/
+    //MOD：新增 CRC变量（用于最终校验）
+    uint32_t crc_calc = 0;
+    /***********************************/
+
     // 主动发布 OTA的升级请求  —— 6
     publish_ota_request();  //OTA的升级请求
     //2312114141412414  //加严格的返回值判断解析(流程检验) —— 后面加
@@ -194,6 +209,11 @@ int main(void)
             //获取当前的 “升级信息”结构体 —— 旧的 
             updateInfo = drv_read_upgrade_infor();   //读取升级的结构体信息 - 为后面
 
+            /**********************/
+            offset = 0;   // ⭐ MOD：防止旧数据残留
+            size = 2048;
+            /***********************/
+
             step = 2;
             break;
           }
@@ -211,15 +231,16 @@ int main(void)
             int ret = listen_OTA_task(updateInfo.filename,updateInfo.filelength,size,offset, data);
             if(ret != 0)  break;
 
-            //将获取的话题7 —— OTA升级信息写入 application的flash中 (写入Flash) 
+            //将获取的话题7 —— OTA升级信息写入 “备份区”的flash中 (写入Flash) 
             //写入的地址要有偏移！！  ,下载的固件报要有下载文件大小的偏移  //写入Flash的信息
-            if(bsp_flash_write(USER_APPLICATION_ADDRESS + offset,data,size) != 0) 
+            if(bsp_flash_write(USER_BACKUP_ADDRESS + offset,data,size) != 0) 
             {
               //若写入失败：
               printf("Write flash error!\r\n");
               step = 1;  //回到第1步执行
+              break;
             }
-            
+
             //清空data中的数据 - 由于接收剩下的数据
             memset(data,0,size);
             printf("1.offset = %d,size = %d,step = %d\r\n",offset,size,step);
@@ -248,17 +269,76 @@ int main(void)
           }
           case 4: // 4: 清除升级标志并且跳转到APPlication(应用程序)
           {
+            printf("OTA Download Finished!\r\n");  //打印下载固件完成的信息
             drv_save_update(0); //保存“不需要” OTA升级的标志位 “写入到Flash”
             
-            //跳转到 Application “应用程序”
-            BootJump((uint32_t*)USER_APPLICATION_ADDRESS); //跳转到 Applications起始地址执行
-            //若跳转失败—— 打印错误的信息
-            printf("Failed to jump to application!\r\n");
+            step = 5;
+            break;
           }
-          default: break;
-        }
-    }
+          case 5: //CRC32校验 Backup
+          {
+            printf("CRC Checking...\r\n"); //打印正在校验(校验整个下载的固件包)
 
+            //crc32校验 backup(查看flash中的)   
+            //校验 在 backup新下载的bin固件 是否完整
+             crc_calc = calc_crc32(USER_BACKUP_ADDRESS,updateInfo.filelength);
+            if(crc_calc != updateInfo.crc32)
+            {
+              printf("CRC ERROR!|r\n");
+
+              drv_save_update(1);   
+
+              step = 1;
+              break;
+            }
+
+            printf("CRC OK!|r\n");
+
+            step = 6;
+            break;
+          }
+          case 6:    /// 在通过CRC32的校验后 将backup新下载的固件下载到 app中
+          {
+            printf("Erasing application\r\n");
+
+            //先擦除app原来的flash(不能直接覆写)
+            bsp_flash_erase(USER_APPLICATION_ADDRESS,(USER_BACKUP_ADDRESS - USER_APPLICATION_ADDRESS)/FLASH_PAGE_SIZE);
+            
+            //将 backup下载的升级bin信息写入app中(flash的写入)
+            printf("copy Backup -> app...\r\n");
+
+            //每次传递2048大小的bin固件到 app
+            for(unsigned int i = 0; i < updateInfo.filelength;i += 2048)
+            {
+              unsigned char buf[2048] = {0};
+
+              //1、先读取backup的 bin固件信息到数组
+              bsp_flash_read(USER_BACKUP_ADDRESS + i,buf,2048);
+              //2、将在backup读取到的固件信息写入 app
+              bsp_flash_write(USER_APPLICATION_ADDRESS + i,buf,2048);
+
+              memset(buf,0,2048);  //清空buf中的数据(传递完一次 buf后)
+            }
+
+            printf("Copy OK!\r\n");  //打印复制到 app成功
+
+            drv_save_update(0);  //保存不要升级的标志位
+
+            step = 7;
+            break;
+          }
+
+            case 7:   //flash 新写入app完成后执行跳转程序
+            {
+              printf("Junp to application....\r\n");
+
+              BootJump((uint32_t*)USER_APPLICATION_ADDRESS);  //跳转到app
+              printf("Failed to jump to applications\r\n");   //打印跳转失败信息 - 若成功不会执行到这里
+            }
+            default: break;
+        }
+        
+    }
   return 0;
 }
 
@@ -284,7 +364,8 @@ int listen_OTA_task(const char* fn,
     static unsigned short recvlen = 0;   //已近接收的数据长度
 
     //示例的报文“2,75,{"command":"SetRTC","device":"865661071495082","time":"2026.3.29,15:59:36"}”
-    // 话题号，消息报文长度，JSON字符串(数据报文)
+    // 话题号
+    // ，消息报文长度，JSON字符串(数据报文)
     switch(step)
     {
         case 1:   //第一步

@@ -14,7 +14,7 @@ typedef struct {
 typedef struct 
 {
     unsigned int mode;    //0-定时模式   1-休眠模式 (标志位)
-    unsigned int period;   //周期值
+    unsigned int period;   //周期值 ：工作模式中设置的
 }WorkMode_t;
 
 //升级的信息结构体
